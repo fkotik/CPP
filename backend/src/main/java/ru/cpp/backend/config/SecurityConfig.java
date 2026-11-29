@@ -14,6 +14,9 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.web.context.SecurityContextHolderFilter;
+import ru.cpp.backend.security.ActiveUserFilter;
 
 // @Configuration: класс с настройками, внутри методы @Bean.
 // Каждый @Bean-метод создаёт объект, который Spring кладёт в контейнер
@@ -24,7 +27,7 @@ import org.springframework.security.web.context.SecurityContextRepository;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityContextRepository contextRepository) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityContextRepository contextRepository, UserDetailsService userDetailsService) throws Exception {
         http
                 // CSRF-защиту отключаем: API работает с React через JSON, а cookie у нас SameSite=Lax.
                 // Для учебного MVP это допустимо. В боевой системе включили бы CSRF-токен.
@@ -47,6 +50,8 @@ public class SecurityConfig {
                 // POST /api/auth/logout: убить сессию и ответить 200
                 .logout(logout -> logout.logoutUrl("/api/auth/logout").logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler()));
 
+        // Наш фильтр работает сразу после того, как Spring загрузил контекст безопасности из сессии
+        http.addFilterAfter(new ActiveUserFilter(userDetailsService), SecurityContextHolderFilter.class);
         // Страницу входа Spring (formLogin) и httpBasic мы не включаем: вход у нас свой, JSON.
         return http.build();
     }

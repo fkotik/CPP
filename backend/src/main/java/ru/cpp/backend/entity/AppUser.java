@@ -51,7 +51,7 @@ public class AppUser {
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    protected AppUser() {
+    public AppUser() {
     }
 
     public AppUser(String surname, String name, String patronymic,
@@ -82,5 +82,41 @@ public class AppUser {
             sb.append(' ').append(patronymic);
         }
         return sb.toString();
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public void setSurname(String surname) {
+        this.surname = surname;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPatronymic(String patronymic) {
+        this.patronymic = patronymic;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }
