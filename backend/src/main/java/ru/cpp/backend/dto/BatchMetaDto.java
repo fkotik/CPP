@@ -1,21 +1,31 @@
 package ru.cpp.backend.dto;
 
 import ru.cpp.backend.entity.BatchStatus;
+import ru.cpp.backend.entity.VetTreatmentType;
 import ru.cpp.backend.service.CrossBreeds;
 
 import java.util.Arrays;
 import java.util.List;
 
-public record BatchMetaDto(List<String> crossBreeds, List<StatusOption> statuses) {
+/** Справочники для выпадающих списков. Растёт по мере появления форм. */
+public record BatchMetaDto(List<String> crossBreeds,
+                           List<StatusOption> statuses,
+                           List<VetTypeOption> vetTreatmentTypes) {
 
-    // Вложенный record: пара "код - подпись"
     public record StatusOption(String code, String label) {
+    }
+
+    /** drugRequired: true -> в форме препарат и дозировка помечаются как обязательные. */
+    public record VetTypeOption(String code, String label, boolean drugRequired) {
     }
 
     public static BatchMetaDto build() {
         List<StatusOption> statuses = Arrays.stream(BatchStatus.values())
                 .map(s -> new StatusOption(s.name(), s.getLabel()))
                 .toList();
-        return new BatchMetaDto(CrossBreeds.ALL, statuses);
+        List<VetTypeOption> vetTypes = Arrays.stream(VetTreatmentType.values())
+                .map(t -> new VetTypeOption(t.name(), t.getLabel(), t.isDrugRequired()))
+                .toList();
+        return new BatchMetaDto(CrossBreeds.ALL, statuses, vetTypes);
     }
 }

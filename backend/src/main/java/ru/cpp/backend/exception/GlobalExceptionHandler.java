@@ -18,7 +18,7 @@ public class GlobalExceptionHandler {
     // Наши бизнес-ошибки: статус берём из самого исключения
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiError> handleApi(ApiException e) {
-        return ResponseEntity.status(e.getStatus()).body(new ApiError(e.getMessage(), null));
+        return ResponseEntity.status(e.getStatus()).body(new ApiError(e.getMessage(), e.getFieldErrors()));
     }
 
     // Не прошла валидация @Valid (аннотации @NotBlank, @Min... в DTO) - как 422 в Laravel
