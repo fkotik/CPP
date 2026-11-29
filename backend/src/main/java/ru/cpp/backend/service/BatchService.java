@@ -17,6 +17,7 @@ import ru.cpp.backend.repository.AppUserRepository;
 import ru.cpp.backend.repository.BatchRepository;
 import ru.cpp.backend.repository.BatchSpecifications;
 import ru.cpp.backend.repository.PoultryHouseRepository;
+import ru.cpp.backend.repository.SlaughterResultRepository;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -37,13 +38,16 @@ public class BatchService {
     private final BatchRepository batchRepository;
     private final PoultryHouseRepository houseRepository;
     private final AppUserRepository userRepository;
+    private final SlaughterResultRepository slaughterRepository;   // новое
 
     public BatchService(BatchRepository batchRepository,
                         PoultryHouseRepository houseRepository,
-                        AppUserRepository userRepository) {
+                        AppUserRepository userRepository,
+                        SlaughterResultRepository slaughterRepository) {   // новое
         this.batchRepository = batchRepository;
         this.houseRepository = houseRepository;
         this.userRepository = userRepository;
+        this.slaughterRepository = slaughterRepository;                    // новое
     }
 
     // ------------------------------------------------------------------ создание
@@ -152,7 +156,11 @@ public class BatchService {
             throw new ApiException(HttpStatus.FORBIDDEN,
                     "Ваша роль не может переводить партию из статуса «" + batch.getStatus().getLabel() + "»");
         }
-        // TODO (шаг про убой): при переходе SLAUGHTER -> CLOSED требовать наличие slaughter_result
+        // Закрыть можно только партию с внесённым результатом убоя
+        if (next == BatchStatus.CLOSED && !slaughterRepository.existsByBatch_Id(batch.getId())) {
+            throw new ApiException(HttpStatus.CONFLICT,
+                    "Нельзя закрыть партию: сначала внесите результат убоя");
+        }
 
         batch.setStatus(next);
         if (next == BatchStatus.CLOSED) {
