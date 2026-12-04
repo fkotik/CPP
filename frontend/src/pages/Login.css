@@ -1,0 +1,265 @@
+.login {
+    display: grid;
+    grid-template-columns: 50% 1fr;
+    min-height: 100vh;
+    transition: grid-template-columns 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.login > * {
+    min-width: 0;
+}
+
+.login--leaving {
+    grid-template-columns: 230px 1fr;
+}
+
+/* ---------- Левая панель ---------- */
+.login__hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 42px;
+    background: var(--color-t1);
+    color: #fff;
+    overflow: hidden;
+}
+
+.login__logo {
+    position: absolute;
+    top: 30px;
+    left: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    white-space: nowrap;
+    transition: top 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    left 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.login__title {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: opacity 0.4s ease 0.6s;
+}
+
+.login__footer {
+    position: absolute;
+    left: 42px;
+    bottom: 30px;
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+    transition: opacity 0.4s ease 0.6s;
+}
+
+/* ---------- Правая панель ---------- */
+.login__form-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--bg-light);
+}
+
+.login__form-box {
+    width: 100%;
+    max-width: 284px;
+}
+
+.login__form-box h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.login__subtitle {
+    margin: 0 0 22px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+form input {
+    width: 100%;
+    height: 34px;
+    margin-bottom: 14px;
+    padding: 0 10px;
+    font: inherit;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+}
+
+form input:focus {
+    border-color: var(--color-t1-btn);
+    box-shadow: 0 0 0 3px rgb(18, 160, 216);
+}
+
+.login__submit {
+    width: 100%;
+    height: 34px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-t1-btn);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login__submit:hover {
+    background: #12a0d8;
+}
+
+.login__error {
+    margin: -6px 0 12px;
+    font-size: 12px;
+    color: #c0392b;
+}
+
+/* ---------- Демо-вход ---------- */
+.login__demo {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.login__demo-title {
+    margin: 0 0 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.login__demo ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.login__demo li button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 9px 10px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.login__demo li button:hover {
+    border-color: var(--color-t1-btn);
+}
+
+.login__demo-name {
+    font-weight: 500;
+    color: #6b7a99;
+}
+
+.login--leaving .login__logo {
+    top: 24px;
+    left: 20px;
+}
+
+.login__logo-text {
+    display: grid;
+}
+
+.login__logo-text span {
+    grid-area: 1 / 1;
+    transition: opacity 0.4s ease;
+}
+
+.login__logo-text .t-app {
+    font-size: 17px;
+    opacity: 0;
+}
+
+.login--leaving .login__logo-text .t-login {
+    opacity: 0;
+}
+
+.login--leaving .login__logo-text .t-app {
+    opacity: 1;
+}
+
+.login--leaving .login__title,
+.login--leaving .login__footer {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* Блоки справа */
+.login--leaving .login__form-wrap {
+    pointer-events: none;
+}
+
+.login__form-box > * {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition-delay: calc(0.55s + var(--d, 0) * 0.08s);
+}
+
+.login__form-box > :nth-child(1) { --d: 0; }
+.login__form-box > :nth-child(2) { --d: 1; }
+.login__form-box > :nth-child(3) { --d: 2; }
+.login__form-box > :nth-child(4) { --d: 3; }
+
+.login--leaving .login__form-box > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition-duration: 0.3s;
+    transition-delay: calc(var(--d, 0) * 0.07s);
+}
+
+.login__error {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #d92d20;
+}
+
+.login__submit:disabled,
+.login__demo button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 800px) {
+    .login,
+    .login--leaving {
+        grid-template-columns: 1fr;
+    }
+
+    .login__hero {
+        min-height: 220px;
+    }
+
+    .login__title {
+        font-size: 28px;
+    }
+}

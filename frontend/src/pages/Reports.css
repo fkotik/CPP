@@ -1,0 +1,164 @@
+.rp-shell {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-light);
+}
+.rp-main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 28px;
+}
+.rp-title {
+    margin: 0 0 4px;
+    font-size: 24px;
+    color: var(--text);
+}
+.rp-sub {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Фильтр */
+.rp-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+.rp-filter .field {
+    width: 160px;
+}
+.rp-filter__actions {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+.rp-error {
+    flex-basis: 100%;
+    font-size: 12px;
+    color: #c0392b;
+}
+
+/* Ошибка загрузки отчёта: на всю ширину */
+.rp-main .form-alert {
+    max-width: none;
+    margin-top: 14px;
+}
+
+/* Карточки итогов */
+.rp-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+}
+.rp-card {
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+.rp-card__label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.rp-card__value {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    color: var(--text);
+}
+
+/* Таблица */
+.rp-table-card {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+.rp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.rp-table th {
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+.rp-table td {
+    padding: 12px 16px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+.rp-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.rp-table .num {
+    text-align: right;
+    white-space: nowrap;
+}
+.rp-number {
+    font-weight: 700;
+}
+.rp-number a {
+    color: inherit;
+    text-decoration: none;
+}
+.rp-number a:hover {
+    color: var(--color-t1-btn);
+    text-decoration: underline;
+}
+.rp-empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .rp-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+    .rp-filter__actions {
+        margin-left: 0;
+    }
+}
+
+/* ---------- Анимация появления (как в Batches.css) ---------- */
+.rp-title,
+.rp-sub,
+.rp-filter,
+.rp-cards,
+.rp-table-card {
+    animation: rise 0.6s ease both;
+}
+
+.rp-title,
+.rp-sub        { animation-delay: 0.2s; } /* как .content__header */
+.rp-filter     { animation-delay: 0.3s; } /* как .filters */
+.rp-cards      { animation-delay: 0.4s; } /* как .found */
+.rp-table-card { animation-delay: 0.5s; } /* как .table-card */
+
+/* всегда в самом конце файла */
+@media (prefers-reduced-motion: reduce) {
+    .rp-title,
+    .rp-sub,
+    .rp-filter,
+    .rp-cards,
+    .rp-table-card {
+        animation: none;
+    }
+}

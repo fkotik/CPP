@@ -1,0 +1,307 @@
+/* ===== Палитра страницы: переменные из Batches.css / Login.css ===== */
+.passport {
+    --pp-accent: var(--color-t1);      /* как сайдбар */
+    --pp-accent-soft: var(--bg-light);
+    --pp-border: var(--border);
+    --pp-text: var(--text);
+    --pp-muted: var(--muted);
+    --pp-danger: #d92d20;              /* как .req */
+    --pp-danger-text: #b42318;
+    --pp-danger-bg: #fef1f0;
+    --pp-danger-border: #f8c9c5;
+}
+
+/* ===== Общее ===== */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pp-text);
+    text-decoration: none;
+}
+.back-link:hover { text-decoration: underline; }
+
+.pass-card {
+    margin-bottom: 14px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--pp-border);
+    border-radius: 12px;
+}
+.pass-card__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--pp-text);
+}
+.pass-card__sub {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--pp-muted);
+}
+
+/* ===== Степпер ===== */
+.stepper {
+    display: flex;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+}
+.step {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--pp-muted);
+}
+/* линия от центра предыдущего шага до центра этого */
+.step::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--pp-border);
+}
+.step:first-child::before { display: none; }
+.step--done::before,
+.step--current::before { background: var(--pp-accent); }
+
+.step__dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--pp-border);
+    color: var(--pp-muted);
+}
+.step--done .step__dot,
+.step--current .step__dot {
+    background: var(--pp-accent);
+    color: #fff;
+}
+.step--current .step__dot { box-shadow: 0 0 0 4px var(--pp-accent-soft); }
+.step--current .step__label {
+    font-weight: 700;
+    color: var(--pp-text);
+}
+
+.pass-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ===== Сводка ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.stat {
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--pp-border);
+    border-radius: 12px;
+}
+.stat__label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--pp-muted);
+}
+.stat__value {
+    margin-top: 6px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--pp-text);
+}
+.stat__sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--pp-muted);
+}
+
+/* ===== Баннер ===== */
+.pass-alert {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--pp-danger-text);
+    background: var(--pp-danger-bg);
+    border: 1px solid var(--pp-danger-border);
+    border-radius: 8px;
+}
+
+/* ===== Фильтр событий ===== */
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+.filter-chip {
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--pp-text);
+    background: #fff;
+    border: 1px solid var(--pp-border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.filter-chip:hover {
+    background: #faf9f5;                      /* как hover строки таблицы */
+    border-color: var(--color-t1-btn);
+}
+.filter-chip.is-active {
+    color: #fff;
+    background: var(--pp-accent);
+    border-color: var(--pp-accent);
+}
+
+/* ===== События ===== */
+.events {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.events__empty {
+    margin: 20px 0 6px;
+    text-align: center;
+    color: var(--pp-muted);
+}
+.event {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--pp-border);
+    border-radius: 10px;
+}
+.event--alert {
+    background: var(--pp-danger-bg);
+    border-color: var(--pp-danger-border);
+}
+.event__icon {
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+/* цвета иконок взяты из ваших .badge--* */
+.event__icon--indicator { color: #1b6a92; background: #daf0fb; }   /* как .badge--plant */
+.event__icon--incident  { color: var(--pp-danger); background: #fde8e6; }
+.event__icon--vet       { color: #7a4fd6; background: #efe9fb; }
+.event__icon--weighing  { color: #8a6a00; background: #fdf0c0; }   /* как .badge--weigh */
+.event__icon--slaughter { color: #a0521a; background: #fde6d0; }   /* как .badge--slaughter */
+
+.event__title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--pp-text);
+}
+.event__details {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--pp-muted);
+}
+.event__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--pp-muted);
+}
+
+.tag {
+    padding: 1px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+}
+.tag--bad  { color: var(--pp-danger-text); background: #fde0dd; }
+.tag--ok   { color: #1e5b3a; background: #dcebdc; }                /* как .badge--grow */
+.tag--open { color: #fff; background: var(--pp-danger); border-radius: 999px; }
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pp-text);
+    background: #f1f0ec;                                           /* как disabled-поле */
+    border-radius: 6px;
+}
+.chip--system { color: #1b6a92; background: #daf0fb; }             /* как .badge--plant */
+
+/* ===== Адаптив ===== */
+@media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+    .stats { grid-template-columns: 1fr; }
+    .step__label { font-size: 10px; }
+}
+
+/* ===== Анимация появления (keyframes rise лежит в Batches.css) ===== */
+.back-link,
+.pass-card,
+.stats,
+.pass-alert {
+    animation: rise 0.6s ease both;
+}
+.back-link  { animation-delay: 0.15s; }
+.pass-card  { animation-delay: 0.3s; }
+.stats      { animation-delay: 0.4s; }
+.pass-alert { animation-delay: 0.45s; }
+
+.events__more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.events__count {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* всегда в самом конце файла */
+@media (prefers-reduced-motion: reduce) {
+    .back-link,
+    .pass-card,
+    .stats,
+    .pass-alert {
+        animation: none;
+    }
+}
