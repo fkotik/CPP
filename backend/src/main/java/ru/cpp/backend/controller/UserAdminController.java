@@ -2,6 +2,7 @@ package ru.cpp.backend.controller;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,7 @@ import ru.cpp.backend.dto.UserRoleRequest;
 import ru.cpp.backend.service.UserAdminService;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
@@ -57,5 +59,17 @@ public class UserAdminController {
     @PostMapping("/{id}/activate")
     public UserAdminDto activate(@PathVariable Integer id, Authentication auth) {
         return service.setActive(id, true, auth.getName());
+    }
+
+    // Явно закрываем удаление: без этого метода URL /api/users/{id} не существует
+    // ни для одного HTTP-метода, и Spring отвечает 404 вместо 405.
+    // Требование «пользователей удалять нельзя» теперь видно в коде и в API.
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Map<String, String>> deleteNotAllowed(@PathVariable Integer id) {
+        return ResponseEntity
+                .status(HttpStatus.METHOD_NOT_ALLOWED)   // 405
+                .header("Allow", "GET, POST, PATCH")     // по стандарту HTTP 405 сообщает допустимые методы
+                .body(Map.of("message",
+                        "Удаление пользователей не предусмотрено. Используйте деактивацию."));
     }
 }
