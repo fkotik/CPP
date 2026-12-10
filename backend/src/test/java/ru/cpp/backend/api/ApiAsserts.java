@@ -29,6 +29,9 @@ public final class ApiAsserts {
         return result -> {
             int actual = result.getResponse().getStatus();
             boolean ok = Arrays.stream(allowed).anyMatch(a -> a == actual);
+            System.out.println("[statusIn] " + result.getRequest().getMethod() + " "
+                    + result.getRequest().getRequestURI() + " -> " + actual + " "
+                    + result.getResponse().getContentAsString(StandardCharsets.UTF_8));
             assertThat(ok)
                     .as("Ожидался один из кодов %s, получен %d. Тело: %s",
                             Arrays.toString(allowed), actual,
