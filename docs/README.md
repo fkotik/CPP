@@ -82,9 +82,11 @@ cd backend
 
 ### 4. Фронтенд
 
-cd CPP/frontend
+```powershell
+cd frontend
 npm install
 npm run dev
+```
 
 http://localhost:5173/
 
